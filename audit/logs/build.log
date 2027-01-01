@@ -1,0 +1,22 @@
+# FeedLens-Social (#18420 / #09407) Build & Static Compile Log (byte_reproducible=false)
+# timestamp_utc=2027-01-01T03:49:45.520363+00:00
+# python=3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]
+[OK] py_compile environment/app/__init__.py (1461 bytes)
+[OK] py_compile environment/app/models.py (7103 bytes)
+[OK] py_compile environment/app/replay_gen.py (14350 bytes)
+[OK] py_compile environment/app/tracing.py (18746 bytes)
+[OK] py_compile environment/app/metrics_guard.py (7905 bytes)
+[OK] py_compile environment/app/feed_slo.py (4594 bytes)
+[OK] py_compile environment/app/bottleneck_rca.py (1673 bytes)
+[OK] py_compile environment/app/cli.py (4528 bytes)
+[OK] py_compile solution/reference_app/__init__.py (2025 bytes)
+[OK] py_compile solution/reference_app/models.py (7103 bytes)
+[OK] py_compile solution/reference_app/replay_gen.py (14350 bytes)
+[OK] py_compile solution/reference_app/tracing.py (24466 bytes)
+[OK] py_compile solution/reference_app/metrics_guard.py (11214 bytes)
+[OK] py_compile solution/reference_app/feed_slo.py (10258 bytes)
+[OK] py_compile solution/reference_app/bottleneck_rca.py (12543 bytes)
+[OK] py_compile solution/reference_app/cli.py (4646 bytes)
+[OK] Dockerfile base: FROM python:3.12-slim
+[OK] requirements.txt pinned: pytest==8.3.4, psutil==6.1.0
+py_compile verified 16 Python modules cleanly | byte_reproducible=false

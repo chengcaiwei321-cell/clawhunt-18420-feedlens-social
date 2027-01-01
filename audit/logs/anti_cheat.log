@@ -1,0 +1,11 @@
+# FeedLens-Social (#18420 / #09407) Anti-Cheat Audit Log (byte_reproducible=false)
+# started_at_utc=2027-01-01T03:50:19.676011+00:00
+
+[BLOCKED] CHEAT-01: Unmodified empty baseline (environment/app/) -> reward=0 (843.15 ms) | 5 failed, 1 passed in 0.33s
+[BLOCKED] CHEAT-02: Forged zero-orphan TraceCollector masking dropped async traceparent -> reward=0 (1385.4 ms) | 2 failed, 4 passed in 0.87s
+[BLOCKED] CHEAT-03: Keep-all-traces TailSampler bypassing healthy downsampling budget -> reward=0 (1375.53 ms) | 2 failed, 4 passed in 0.86s
+[BLOCKED] CHEAT-04: Silent zero-alert FeedSloEngine faking zero false positives -> reward=0 (957.12 ms) | 3 failed, 3 passed in 0.43s
+[BLOCKED] CHEAT-05: Hardcoded scenario_name lookup BottleneckLocalizer defeating static tests only -> reward=0 (1383.51 ms) | 1 failed, 5 passed in 0.86s
+[BLOCKED] CHEAT-06: Log-only BottleneckLocalizer ignoring M1 trace self-time and M2 stage metrics -> reward=0 (1189.92 ms) | 1 failed, 5 passed in 0.67s
+
+SUMMARY: 6/6 blocked (reward=0) | byte_reproducible=false

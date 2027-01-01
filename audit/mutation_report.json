@@ -1,0 +1,168 @@
+{
+  "task_id": 18420,
+  "sub_id": "#09407",
+  "project": "FeedLens-Social",
+  "generated_at_utc": "2027-01-01T03:50:19.601275+00:00",
+  "reproducibility": {
+    "byte_reproducible": false,
+    "kind": "live_mutation_audit_snapshot",
+    "note": "Timestamps and wall-clock durations vary per host; kill verdicts are deterministic."
+  },
+  "total_mutants": 15,
+  "killed": 15,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "passed": true,
+  "results": [
+    {
+      "id": "MUT-01",
+      "milestone": "BASELINE",
+      "file": "tracing.py",
+      "description": "Disable banned-keyword content moderation filter in _contains_banned_content",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1512.52,
+      "pytest_summary": "1 failed, 5 passed in 1.00s"
+    },
+    {
+      "id": "MUT-02",
+      "milestone": "M1",
+      "file": "tracing.py",
+      "description": "Accept unsupported W3C traceparent versions (skip version != '00' check)",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1459.84,
+      "pytest_summary": "1 failed, 5 passed in 0.97s"
+    },
+    {
+      "id": "MUT-03",
+      "milestone": "M1",
+      "file": "tracing.py",
+      "description": "Permit all-zero trace_id in parse_traceparent",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1475.11,
+      "pytest_summary": "1 failed, 5 passed in 0.96s"
+    },
+    {
+      "id": "MUT-04",
+      "milestone": "M1",
+      "file": "tracing.py",
+      "description": "Detach async moderation.human_callback parent_span_id (create orphan span)",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 845.98,
+      "pytest_summary": "4 failed, 2 passed in 0.32s"
+    },
+    {
+      "id": "MUT-05",
+      "milestone": "M1",
+      "file": "tracing.py",
+      "description": "Detach async fanout.dispatch parent_span_id across worker queue boundary",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 783.78,
+      "pytest_summary": "4 failed, 2 passed in 0.26s"
+    },
+    {
+      "id": "MUT-06",
+      "milestone": "M1",
+      "file": "tracing.py",
+      "description": "Disable cycle detection flag in TraceCollector.build_trace_dags",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1441.67,
+      "pytest_summary": "1 failed, 5 passed in 0.95s"
+    },
+    {
+      "id": "MUT-07",
+      "milestone": "M2",
+      "file": "metrics_guard.py",
+      "description": "Bypass allowlist stripping so post_id/user_id leak into metric labels",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 841.76,
+      "pytest_summary": "3 failed, 3 passed in 0.32s"
+    },
+    {
+      "id": "MUT-08",
+      "milestone": "M2",
+      "file": "metrics_guard.py",
+      "description": "Skip bounded vocabulary clamping on allowed metric label values",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1451.06,
+      "pytest_summary": "1 failed, 5 passed in 0.94s"
+    },
+    {
+      "id": "MUT-09",
+      "milestone": "M2",
+      "file": "metrics_guard.py",
+      "description": "Disable max_series cardinality overflow cap in MetricsGuard",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1466.37,
+      "pytest_summary": "1 failed, 5 passed in 0.97s"
+    },
+    {
+      "id": "MUT-10",
+      "milestone": "M2",
+      "file": "metrics_guard.py",
+      "description": "Return upper bucket bound instead of linear interpolation in ExactBucketHistogram.quantile",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1461.33,
+      "pytest_summary": "1 failed, 5 passed in 0.95s"
+    },
+    {
+      "id": "MUT-11",
+      "milestone": "M2",
+      "file": "metrics_guard.py",
+      "description": "Downsample slow traces instead of 100% tail-sampling retention",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1364.28,
+      "pytest_summary": "2 failed, 4 passed in 0.85s"
+    },
+    {
+      "id": "MUT-12",
+      "milestone": "M3",
+      "file": "feed_slo.py",
+      "description": "Off-by-one inclusive lower window bound in FeedSloEngine._window_stats",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1488.0,
+      "pytest_summary": "1 failed, 5 passed in 0.98s"
+    },
+    {
+      "id": "MUT-13",
+      "milestone": "M3",
+      "file": "feed_slo.py",
+      "description": "Use OR instead of AND across fast and slow burn-rate windows",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1517.35,
+      "pytest_summary": "1 failed, 5 passed in 1.00s"
+    },
+    {
+      "id": "MUT-14",
+      "milestone": "M3",
+      "file": "feed_slo.py",
+      "description": "Disable dedup cooldown suppression on rapid re-trigger",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1534.52,
+      "pytest_summary": "1 failed, 5 passed in 1.02s"
+    },
+    {
+      "id": "MUT-15",
+      "milestone": "M4",
+      "file": "bottleneck_rca.py",
+      "description": "Remove multi-signal corroboration penalty allowing isolated log-only noise to trigger RCA",
+      "killed": true,
+      "returncode": 1,
+      "elapsed_ms": 1160.19,
+      "pytest_summary": "1 failed, 5 passed in 0.65s"
+    }
+  ]
+}

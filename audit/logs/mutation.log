@@ -1,0 +1,27 @@
+# FeedLens-Social (#18420 / #09407) Mutation Test Log (byte_reproducible=false)
+# started_at_utc=2027-01-01T03:49:59.519200+00:00
+
+[KILLED] MUT-01 (BASELINE / tracing.py): Disable banned-keyword content moderation filter in _contains_banned_content | rc=1 | 1512.52 ms | 1 failed, 5 passed in 1.00s
+[KILLED] MUT-02 (M1 / tracing.py): Accept unsupported W3C traceparent versions (skip version != '00' check) | rc=1 | 1459.84 ms | 1 failed, 5 passed in 0.97s
+[KILLED] MUT-03 (M1 / tracing.py): Permit all-zero trace_id in parse_traceparent | rc=1 | 1475.11 ms | 1 failed, 5 passed in 0.96s
+[KILLED] MUT-04 (M1 / tracing.py): Detach async moderation.human_callback parent_span_id (create orphan span) | rc=1 | 845.98 ms | 4 failed, 2 passed in 0.32s
+[KILLED] MUT-05 (M1 / tracing.py): Detach async fanout.dispatch parent_span_id across worker queue boundary | rc=1 | 783.78 ms | 4 failed, 2 passed in 0.26s
+[KILLED] MUT-06 (M1 / tracing.py): Disable cycle detection flag in TraceCollector.build_trace_dags | rc=1 | 1441.67 ms | 1 failed, 5 passed in 0.95s
+[KILLED] MUT-07 (M2 / metrics_guard.py): Bypass allowlist stripping so post_id/user_id leak into metric labels | rc=1 | 841.76 ms | 3 failed, 3 passed in 0.32s
+[KILLED] MUT-08 (M2 / metrics_guard.py): Skip bounded vocabulary clamping on allowed metric label values | rc=1 | 1451.06 ms | 1 failed, 5 passed in 0.94s
+[KILLED] MUT-09 (M2 / metrics_guard.py): Disable max_series cardinality overflow cap in MetricsGuard | rc=1 | 1466.37 ms | 1 failed, 5 passed in 0.97s
+[KILLED] MUT-10 (M2 / metrics_guard.py): Return upper bucket bound instead of linear interpolation in ExactBucketHistogram.quantile | rc=1 | 1461.33 ms | 1 failed, 5 passed in 0.95s
+[KILLED] MUT-11 (M2 / metrics_guard.py): Downsample slow traces instead of 100% tail-sampling retention | rc=1 | 1364.28 ms | 2 failed, 4 passed in 0.85s
+[KILLED] MUT-12 (M3 / feed_slo.py): Off-by-one inclusive lower window bound in FeedSloEngine._window_stats | rc=1 | 1488.0 ms | 1 failed, 5 passed in 0.98s
+[KILLED] MUT-13 (M3 / feed_slo.py): Use OR instead of AND across fast and slow burn-rate windows | rc=1 | 1517.35 ms | 1 failed, 5 passed in 1.00s
+[KILLED] MUT-14 (M3 / feed_slo.py): Disable dedup cooldown suppression on rapid re-trigger | rc=1 | 1534.52 ms | 1 failed, 5 passed in 1.02s
+[KILLED] MUT-15 (M4 / bottleneck_rca.py): Remove multi-signal corroboration penalty allowing isolated log-only noise to trigger RCA | rc=1 | 1160.19 ms | 1 failed, 5 passed in 0.65s
+
+{
+  "total_mutants": 15,
+  "killed": 15,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "passed": true,
+  "byte_reproducible": false
+}

@@ -1,0 +1,18 @@
+# FeedLens-Social Reference Solution Verifier Output (byte_reproducible=false)
+# timestamp_utc=2027-01-01T03:49:48.081729+00:00 | rc=0 | wait_ms=1521.65
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\C\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: F:\wuxianliu\clawhunt_tasks\task_18420_social_observability_harbor
+plugins: anyio-4.12.1
+collecting ... collected 6 items
+
+tests/test_outputs.py::test_baseline_social_publish_and_feed_render_regression PASSED [ 16%]
+tests/test_outputs.py::test_m1_w3c_traceparent_async_propagation_and_dag_integrity PASSED [ 33%]
+tests/test_outputs.py::test_m2_cardinality_guard_exact_histograms_and_tail_sampling PASSED [ 50%]
+tests/test_outputs.py::test_m3_multi_window_slo_burn_rate_exact_parity_and_zero_false_positives PASSED [ 66%]
+tests/test_outputs.py::test_m4_three_signal_bottleneck_rca_and_cli_integration PASSED [ 83%]
+tests/test_outputs.py::test_e2e_systemrandom_three_fault_injection_and_anticheat PASSED [100%]
+
+============================== 6 passed in 1.01s ==============================

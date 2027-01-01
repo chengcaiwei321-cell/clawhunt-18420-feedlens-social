@@ -1,0 +1,67 @@
+{
+  "task_id": 18420,
+  "sub_id": "#09407",
+  "project": "FeedLens-Social",
+  "domain": "social-content",
+  "task_type": "observability-engineering",
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "W3C Async Trace Context Propagation & Span DAG Integrity",
+      "modules": ["app/tracing.py"],
+      "depends_on": [],
+      "checkpoint": "milestones/checkpoints/test_m1.py",
+      "acceptance": [
+        "Strict W3C traceparent format/parse validation rejecting version != 00, uppercase hex, and all-zero IDs",
+        "Async moderation.human_callback and fanout.dispatch/write_inbox/feed.render preserve root trace_id and parent_span_id",
+        "Zero orphan spans, cycle detection, 100% complete TraceDAGs, zero regression on normal post publish/render"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Allowlist Cardinality Guard, Exact Bucketed Histograms & Tail Sampling",
+      "modules": ["app/metrics_guard.py"],
+      "depends_on": ["M1"],
+      "checkpoint": "milestones/checkpoints/test_m2.py",
+      "acceptance": [
+        "Allowlist sanitizer strips post_id/user_id/trace_id and clamps unknown label values to bounded vocabularies",
+        "Hard max_series overflow cap prevents unbounded memory growth",
+        "Exact bucketed histogram P50/P95/P99 matches Prometheus linear-interpolation ground truth (< 1e-5)",
+        "TailSampler retains 100% error and 100% slow traces while deterministically downsampling healthy fast traces"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Multi-Window Feed-Delivery SLO Burn-Rate Alerting Engine",
+      "modules": ["app/feed_slo.py"],
+      "depends_on": ["M1", "M2"],
+      "checkpoint": "milestones/checkpoints/test_m3.py",
+      "acceptance": [
+        "Exact half-open (t - W, t] fast + slow window burn-rate calculation matching brute-force within < 1e-6",
+        "Zero false positives on healthy streams containing 16-second transient micro-spikes",
+        "Consecutive-tick debounce, deduplication cooldown, and clean resolution after fault recovery"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Correlated 3-Signal Bottleneck Root-Cause Localizer & CLI",
+      "modules": ["app/bottleneck_rca.py", "app/cli.py"],
+      "depends_on": ["M1", "M2", "M3"],
+      "checkpoint": "milestones/checkpoints/test_m4.py",
+      "acceptance": [
+        "Correlates M1 trace self-time DAGs, M2 sanitized stage/tier P99 metrics, M3 SLO alerts, and structured event logs",
+        "100% precision distinguishing celebrity_fanout_hotspot, moderation_queue_backlog, storage_lock_contention, and healthy",
+        "Never blames downstream symptom feed.render and resists single-signal log noise",
+        "Passes SystemRandom randomized unseen 3-fault injection suite under opaque scenario names"
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "M1", "to": "M2", "coupling": "MetricsGuard and TailSampler consume M1 TraceDAGs and span attributes"},
+    {"from": "M1", "to": "M3", "coupling": "FeedSloEngine extracts end-to-end feed delivery latency and error status from complete M1 TraceDAGs"},
+    {"from": "M2", "to": "M3", "coupling": "Bounded telemetry and latency histograms provide consistent delivery latency tracking"},
+    {"from": "M1", "to": "M4", "coupling": "BottleneckLocalizer computes stage self-time critical paths on M1 TraceDAGs including async human callbacks"},
+    {"from": "M2", "to": "M4", "coupling": "BottleneckLocalizer queries M2 sanitized tier-stratified stage P99 metrics and operates on 100% tail-sampled slow/error traces"},
+    {"from": "M3", "to": "M4", "coupling": "BottleneckLocalizer gates incident localization on debounced multi-window M3 SLO burn-rate alerts"}
+  ]
+}
